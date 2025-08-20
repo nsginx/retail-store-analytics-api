@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Virtual environment
+venv/
+env/
+*.egg-info/
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+
+# Flask specific
+instance/
