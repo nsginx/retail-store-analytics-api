@@ -1,24 +1,18 @@
-"""
-app.py - Clean, modular Flask app using queries.py for table queries.
-Keeps analysis.py and entry.py unchanged.
-"""
-
 from flask import Flask, request, jsonify, send_file
 from pathlib import Path
 import sqlite3
 from contextlib import contextmanager
 from typing import Any, Dict, List, Optional
 
-import analysis   # existing analysis.py (unchanged)
-import entry      # existing entry.py (unchanged)
-import queries    # this file
+import analysis  
+import entry      
+import queries   
 
 DB_PATH = Path("retail.db")
 
 app = Flask(__name__)
 
 
-# ----------------- DB helpers -----------------
 @contextmanager
 def db_conn(path: Path = DB_PATH):
     conn = sqlite3.connect(str(path), detect_types=sqlite3.PARSE_DECLTYPES | sqlite3.PARSE_COLNAMES)
@@ -46,7 +40,6 @@ def fetch_one(sql: str, params: Optional[Dict[str, Any]] = None) -> Optional[Dic
     return dict(row) if row else None
 
 
-# ----------------- small util -----------------
 def parse_int_qs(key: str) -> Optional[int]:
     v = request.args.get(key)
     if v is None or v == "":
@@ -62,13 +55,11 @@ def date_qs(key: str) -> Optional[str]:
     return v if v else None
 
 
-# ----------------- Health -----------------
 @app.route("/health", methods=["GET"])
 def health():
     return jsonify({"status": "ok"}), 200
 
 
-# ----------------- Table endpoints -----------------
 @app.route("/api/tables/customers", methods=["GET"])
 def api_customers():
     return jsonify(fetch_all(queries.GET_ALL_CUSTOMERS))
@@ -116,7 +107,6 @@ def api_order_items_with_product():
     return jsonify(fetch_all(queries.GET_ORDER_ITEMS_WITH_PRODUCT))
 
 
-# ----------------- Analysis endpoints (unchanged logic) -----------------
 @app.route("/api/summary", methods=["GET"])
 def api_summary():
     start_date = date_qs("start_date")
@@ -175,7 +165,6 @@ def api_sales_by_region_png():
     return send_file(img, mimetype="image/png")
 
 
-# ----------------- Data entry endpoints (use entry.py functions) -----------------
 @app.route("/api/customers", methods=["POST"])
 def api_add_customer():
     payload = request.get_json() or {}
@@ -267,6 +256,5 @@ def api_create_order():
         return jsonify({"error": "server error", "detail": str(e)}), 500
 
 
-# ----------------- Run -----------------
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=5000)

@@ -1,7 +1,3 @@
-# queries.py
-# Centralized SQL queries. Use named parameters for filtering where helpful.
-
-# ---------- Basic selects (latest first) ----------
 GET_ALL_CUSTOMERS = """
 SELECT id, name, email, city, state, signup_date
 FROM customers
@@ -29,8 +25,6 @@ FROM order_items
 ORDER BY id DESC;
 """
 
-# ---------- Orders with optional filtering ----------
-# If :customer_id IS NULL the condition is ignored; same for :store_id.
 GET_ALL_ORDERS = """
 SELECT id, customer_id, store_id, order_date, total_amount, status
 FROM orders
@@ -42,7 +36,6 @@ ORDER BY
   id DESC;
 """
 
-# ---------- Order-items with product metadata ----------
 GET_ORDER_ITEMS_WITH_PRODUCT = """
 SELECT
   oi.id AS id,
@@ -56,7 +49,6 @@ LEFT JOIN products p ON p.id = oi.product_id
 ORDER BY oi.id DESC;
 """
 
-# ---------- Small analysis helpers (optional) ----------
 GET_SUMMARY_COUNTS = """
 SELECT
     (SELECT COUNT(*) FROM customers) AS total_customers,

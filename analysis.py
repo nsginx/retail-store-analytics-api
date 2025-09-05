@@ -14,7 +14,6 @@ def get_conn(db_path: Path = DB_DEFAULT) -> sqlite3.Connection:
     return conn
 
 
-# ---------------------- Data queries ---------------------- #
 def summary_stats(db_path: Path = DB_DEFAULT, start_date: Optional[str] = None, end_date: Optional[str] = None) -> Dict[str, Any]:
     where = "WHERE status='completed'"
     params = {}
@@ -121,7 +120,6 @@ def sales_by_region_df(db_path: Path = DB_DEFAULT, start_date: Optional[str] = N
     return df
 
 
-# ---------------------- Plot helpers ---------------------- #
 def _bytes_from_fig(fig: plt.Figure) -> BytesIO:
     buf = BytesIO()
     fig.savefig(buf, format="png", bbox_inches="tight")

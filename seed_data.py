@@ -44,7 +44,6 @@ def seed(db_path: str = DB_PATH,
     conn = _connect(db_path)
     cur = conn.cursor()
 
-    # -------- products --------
     products = []
     for i in range(1, num_products + 1):
         sku = f"SKU{i:04d}"
@@ -58,7 +57,6 @@ def seed(db_path: str = DB_PATH,
         products,
     )
 
-    # -------- stores --------
     stores = []
     for i in range(1, num_stores + 1):
         name = f"Store {i}"
@@ -72,7 +70,6 @@ def seed(db_path: str = DB_PATH,
         stores,
     )
 
-    # -------- customers --------
     customers = []
     for _ in range(num_customers):
         name = fake.name()
@@ -101,7 +98,6 @@ def seed(db_path: str = DB_PATH,
     if not prod_rows or not store_ids or not cust_ids:
         raise RuntimeError("Products, stores or customers missing after seeding - aborting orders creation.")
 
-    # -------- orders and order_items --------
     orders_created = 0
     items_created = 0
     for _ in range(num_orders):
@@ -122,7 +118,6 @@ def seed(db_path: str = DB_PATH,
 
         status = random.choices(STATUSES, weights=(0.95, 0.05))[0]
 
-        # insert order
         cur.execute(
             "INSERT INTO orders (customer_id, store_id, order_date, total_amount, status) VALUES (?, ?, ?, ?, ?);",
             (customer_id, store_id, order_date, round(total_amount, 2), status),
